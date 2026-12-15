@@ -20,7 +20,9 @@ parts meant to change:
 - **Hero** — the name, the introduction, and the GitHub and LinkedIn links.
 - **Projects** — one `<a class="project">` per card; change the link, title,
   description, and technology line. More than three cards become a horizontal
-  carousel.
+  carousel. For a project with no public link yet, use
+  `<div class="project project--static">` instead of the `<a>` so the card does
+  not look or behave like a link.
 - **Resume** — the experience entries and certifications inside the single
   resume card.
 - **Footer** — the copyright name and the template link.

@@ -197,6 +197,9 @@ a {
   margin: var(--heading-gap) 0 0;
   color: rgba(253, 244, 242, 0.88);
   font-size: clamp(1.05rem, 0.6vw + 0.9rem, 1.25rem);
+  /* Greedy wrapping: the global `pretty` pulls a word down to avoid a short
+     last line, which leaves a visible gap in this narrow lead. */
+  text-wrap: wrap;
 }
 
 .hero__actions {
@@ -456,6 +459,9 @@ a {
   color: var(--color-muted);
   font-size: 0.95rem;
   transition: color 0.15s ease;
+  /* Greedy wrapping: the global `pretty` pulls a word down to avoid a short
+     last line, which leaves a visible gap in these short card paragraphs. */
+  text-wrap: wrap;
 }
 
 .project__meta {
@@ -475,6 +481,27 @@ a {
 .project:focus-visible p,
 .project:focus-visible .project__meta {
   color: var(--color-text);
+}
+
+/* A project with no public link yet: it keeps the card surface but is not
+   interactive, so it does not lift or change colour on hover. */
+.project--static {
+  cursor: default;
+}
+
+.project--static:hover {
+  border-color: var(--line);
+  background: var(--color-surface);
+  transform: none;
+}
+
+.project--static h3 {
+  color: var(--color-text);
+}
+
+.project--static:hover p,
+.project--static:hover .project__meta {
+  color: var(--color-muted);
 }
 
 /* Experience ------------------------------------------------------------ */
@@ -717,6 +744,12 @@ a {
   .hero__actions .button {
     flex: 1 1 auto;
     padding-inline: 1rem;
+  }
+
+  /* The 999px radius turns a wrapping footer note into a circle and clips the
+     text at the corners, so narrow screens get a soft rectangle instead. */
+  .footer p {
+    border-radius: 1rem;
   }
 
   .cert-list li {
